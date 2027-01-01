@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Abiii — Happy New Year 2027</title>
+  <meta name="description" content="A playful little New Year 2027 surprise envelope for Abiii." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Soft ambient layers -->
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <!-- ==================== ENVELOPE STAGE ==================== -->
+    <section class="envelope-stage" id="envelopeStage" aria-label="New Year envelope for Abiii">
+      <div class="stage-header">
+        <span class="pill-badge">✦ Special Delivery · 01 Jan 2027 ✦</span>
+        <h1 class="stage-title">
+          A little something for you, <span class="script-accent">Abiii</span>
+        </h1>
+        <p class="stage-subtitle">
+          Fair warning: opening this may cause uncontrollable smiling &amp; minor blushing.
+        </p>
+      </div>
+
+      <div class="envelope-wrap">
+        <button
+          class="envelope"
+          id="envelopeBtn"
+          type="button"
+          aria-label="Open Abiii's New Year 2027 envelope"
+          aria-expanded="false"
+        >
+          <!-- Soft ambient halo -->
+          <span class="envelope-halo" aria-hidden="true"></span>
+
+          <!-- Back pocket & inner liner -->
+          <span class="env-back" aria-hidden="true">
+            <span class="env-liner"></span>
+          </span>
+
+          <!-- Peeking letter preview -->
+          <span class="env-letter-peek" aria-hidden="true">
+            <span class="peek-mini-kicker">Happy New Year</span>
+            <span class="peek-mini-name">Abiii</span>
+            <span class="peek-mini-line"></span>
+            <span class="peek-mini-line short"></span>
+          </span>
+
+          <!-- Left, right, bottom folded flaps -->
+          <span class="env-flap-left" aria-hidden="true"></span>
+          <span class="env-flap-right" aria-hidden="true"></span>
+          <span class="env-flap-bottom" aria-hidden="true"></span>
+
+          <!-- Top flap that rotates open in 3D -->
+          <span class="env-flap-top" aria-hidden="true">
+            <span class="flap-sheen"></span>
+          </span>
+
+          <!-- Rose-gold wax seal -->
+          <span class="wax-seal" aria-hidden="true">
+            <span class="wax-seal-ring"></span>
+            <span class="wax-seal-letter">A</span>
+          </span>
+        </button>
+
+        <div class="open-hint" id="openHint">
+          <span class="hint-sparkle" aria-hidden="true">✧</span>
+          Tap the seal to unwrap your 2027 wish
+          <span class="hint-sparkle" aria-hidden="true">✧</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UNFOLDED LETTER STAGE ==================== -->
+    <section
+      class="letter-stage"
+      id="letterStage"
+      aria-label="New Year 2027 letter for Abiii"
+      hidden
+    >
+      <article class="letter-card" id="letterCard">
+        <!-- Corner flourishes -->
+        <svg class="corner-flourish corner-tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M8 54C8 28 28 8 54 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M16 42C16 27 27 16 42 16" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+          <circle cx="8" cy="8" r="2.2" fill="currentColor"/>
+          <path d="M22 8L23.2 11.2L26.4 12.4L23.2 13.6L22 16.8L20.8 13.6L17.6 12.4L20.8 11.2L22 8Z" fill="currentColor" opacity="0.8"/>
+        </svg>
+        <svg class="corner-flourish corner-tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M8 54C8 28 28 8 54 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M16 42C16 27 27 16 42 16" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+          <circle cx="8" cy="8" r="2.2" fill="currentColor"/>
+          <path d="M22 8L23.2 11.2L26.4 12.4L23.2 13.6L22 16.8L20.8 13.6L17.6 12.4L20.8 11.2L22 8Z" fill="currentColor" opacity="0.8"/>
+        </svg>
+        <svg class="corner-flourish corner-bl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M8 54C8 28 28 8 54 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M16 42C16 27 27 16 42 16" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+          <circle cx="8" cy="8" r="2.2" fill="currentColor"/>
+        </svg>
+        <svg class="corner-flourish corner-br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M8 54C8 28 28 8 54 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M16 42C16 27 27 16 42 16" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+          <circle cx="8" cy="8" r="2.2" fill="currentColor"/>
+        </svg>
+
+        <!-- Letter Heading -->
+        <header class="letter-header">
+          <span class="letter-date">January 1, 2027 · Blush Edition</span>
+          <h2 class="letter-title">
+            Happy New Year, <span class="script-name">Abiii</span>
+          </h2>
+          <p class="letter-tagline">2027 just got ridiculously lucky to start with you in it.</p>
+          <div class="divider-ornament" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M12 2L14.2 9.2L21.5 11.5L14.2 13.8L12 21L9.8 13.8L2.5 11.5L9.8 9.2L12 2Z"/>
+            </svg>
+            <span></span>
+          </div>
+        </header>
+
+        <!-- Main New Year Wish -->
+        <div class="letter-body">
+          <p class="salutation">Hey troublemaker,</p>
+          <p>
+            Before the year officially settles in, I figured you deserved something prettier
+            than a copy-pasted <em>“HNY!”</em> text. So here’s your very own little envelope —
+            just blush tones, sparkles, and zero shame about how much fun it is to tease you.
+          </p>
+          <p>
+            Here’s to a <strong>2027</strong> filled with soft mornings, loud unbothered laughs,
+            zero bad hair days, dangerously good playlists, and every quiet wish you haven’t
+            said out loud yet coming true. You deserve main-character energy all 365 days —
+            honestly, you’re already halfway there just by showing up.
+          </p>
+        </div>
+
+        <!-- Interactive Playful & Teasing Line Deck -->
+        <div class="tease-section" aria-labelledby="teaseHeading">
+          <div class="tease-top">
+            <h3 id="teaseHeading" class="section-label">✦ A few unapologetic 2027 lines</h3>
+            <span class="tease-counter" id="teaseCounter">01 / 06</span>
+          </div>
+
+          <div class="tease-card" id="teaseCard" aria-live="polite">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p class="tease-text" id="teaseText"></p>
+            <p class="tease-tag" id="teaseTag"></p>
+          </div>
+
+          <div class="tease-controls">
+            <button type="button" class="btn-ghost" id="prevLineBtn" aria-label="Previous flirty line">
+              ← Back
+            </button>
+            <div class="tease-dots" id="teaseDots" role="tablist" aria-label="Choose a flirty line"></div>
+            <button type="button" class="btn-rose" id="nextLineBtn">
+              Next tease →
+            </button>
+          </div>
+        </div>
+
+        <!-- Keepsake Mini Gallery -->
+        <div class="gallery-section">
+          <h3 class="section-label center">✦ Proof that 2027 has unfair competition</h3>
+          <div class="photo-strip">
+            <button
+              type="button"
+              class="photo-card photo-left"
+              data-src="assets/abiii-1.png"
+              data-caption="Exhibit A: Daydreaming like you didn't just steal the whole frame."
+              aria-label="View photo 1 of Abiii"
+            >
+              <img src="assets/abiii-1.png" alt="Abiii looking thoughtfully aside wearing a white flower" loading="lazy" />
+              <span class="photo-note">Exhibit A</span>
+            </button>
+
+            <button
+              type="button"
+              class="photo-card photo-center"
+              data-src="assets/abiii-3.png"
+              data-caption="Exhibit B: Somehow outshining the flowers in your own hair."
+              aria-label="View photo 2 of Abiii"
+            >
+              <img src="assets/abiii-3.png" alt="Abiii smiling softly in a maroon kurta and floral dupatta" loading="lazy" />
+              <span class="photo-note">Exhibit B · My fave</span>
+            </button>
+
+            <button
+              type="button"
+              class="photo-card photo-right"
+              data-src="assets/abiii-2.png"
+              data-caption="Exhibit C: Effortless grace — officially illegal in 2027."
+              aria-label="View photo 3 of Abiii"
+            >
+              <img src="assets/abiii-2.png" alt="Abiii seated by white pillars in a maroon kurta and floral dupatta" loading="lazy" />
+              <span class="photo-note">Exhibit C</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Closing & Signature -->
+        <footer class="letter-footer">
+          <p class="closing-wish">
+            So keep that smile right where it is, Abiii. If this year is half as charming as you
+            are, 2027 is going to be pretty unforgettable.
+          </p>
+          <!-- Edit the line below anytime to add your own name or nickname -->
+          <div class="signature-block">
+            <span class="sign-lead">Cheerfully rooting for you,</span>
+            <span class="sign-script">Someone who smiled writing this</span>
+          </div>
+        </footer>
+      </article>
+
+      <!-- Action bar underneath the letter -->
+      <div class="letter-actions">
+        <button type="button" class="action-pill action-primary" id="confettiBtn">
+          ✨ Pop more sparkles
+        </button>
+        <button type="button" class="action-pill action-secondary" id="closeLetterBtn">
+          💌 Fold envelope back
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo view" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <figure class="lightbox-frame">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">×</button>
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Tiny toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
